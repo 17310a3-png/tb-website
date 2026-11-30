@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getProject, getProjects, hasLocation, projectPath } from '@/lib/projects';
@@ -106,8 +107,7 @@ export default async function ProjectPage({ params }: Params) {
         </header>
 
         <Reveal y={0}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={hero} alt={`${p.name} ${p.category}完工實景 1`} className="pp-hero" width={1600} height={1000} />
+          <Image src={hero} alt={`${p.name} ${p.category}完工實景 1`} className="pp-hero" width={1600} height={1000} sizes="100vw" priority />
         </Reveal>
 
         <div className="pp-body">
@@ -134,8 +134,7 @@ export default async function ProjectPage({ params }: Params) {
             <div className="pp-gallery">
               {rest.map((src, i) => (
                 <Reveal key={src} y={16} delay={(i % 2) * 0.06}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={src} loading="lazy" alt={`${p.name} ${p.category}完工實景 ${i + 2}`} width={1600} height={1200} />
+                  <Image src={src} alt={`${p.name} ${p.category}完工實景 ${i + 2}`} width={1600} height={1200} sizes="(max-width: 640px) 100vw, 50vw" />
                 </Reveal>
               ))}
             </div>
@@ -154,8 +153,7 @@ export default async function ProjectPage({ params }: Params) {
               {related.map((r, i) => (
                 <Reveal key={r.id} delay={i * 0.06} className="pp-related-item">
                   <a href={projectPath(r.slug)} className="proj-card">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={r.cover_url} loading="lazy" alt={r.name} width={800} height={600} />
+                    <Image src={r.cover_url} alt={r.name} width={800} height={600} sizes="(max-width: 640px) 100vw, 33vw" />
                     <div className="proj-overlay">
                       <span className="proj-type">{r.category}</span>
                       <span className="proj-name">{r.name}</span>

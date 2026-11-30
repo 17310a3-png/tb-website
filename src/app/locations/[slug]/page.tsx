@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { STORES, getStore, storePath, mapUrl } from '@/lib/stores';
@@ -152,8 +153,7 @@ export default async function StorePage({ params }: Params) {
               {cases.map((r, i) => (
                 <Reveal key={r.id} delay={i * 0.06} className="pp-related-item">
                   <a href={projectPath(r.slug)} className="proj-card">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={r.cover_url} loading="lazy" alt={`${r.name} ${r.category}完工案例`} width={800} height={600} />
+                    <Image src={r.cover_url} alt={`${r.name} ${r.category}完工案例`} width={800} height={600} sizes="(max-width: 640px) 100vw, 33vw" />
                     <div className="proj-overlay">
                       <span className="proj-type">{hasLocation(r) ? r.location : r.category}</span>
                       <span className="proj-name">{r.name}</span>

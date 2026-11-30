@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import { projectPath, type Project } from '@/lib/projects';
 import Reveal from './Reveal';
 import PortfolioGrid from './PortfolioGrid';
@@ -34,8 +35,7 @@ export default function Portfolio({ projects }: { projects: Project[] }) {
             {/* 兩張圖等高：高度由容器決定，不再各自用 aspect-ratio（1.6fr 那張會比 1fr 高很多） */}
             <div className="pf-feature-top">
               {featured.images.slice(0, 2).map((src, i) => (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img key={i} src={src} loading="lazy" alt={`${featured.name} ${i + 1}`} />
+                <Image key={i} src={src} alt={`${featured.name} ${i + 1}`} width={1600} height={1200} sizes={i === 0 ? '(max-width: 700px) 100vw, 62vw' : '(max-width: 700px) 100vw, 38vw'} />
               ))}
             </div>
           </Reveal>
@@ -44,8 +44,7 @@ export default function Portfolio({ projects }: { projects: Project[] }) {
             <Reveal y={0}>
               <div className="pf-feature-bottom">
                 {featured.images.slice(2, 6).map((src, i) => (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img key={i} src={src} loading="lazy" alt={`${featured.name} 細節 ${i + 1}`} />
+                  <Image key={i} src={src} alt={`${featured.name} 細節 ${i + 1}`} width={900} height={1200} sizes="(max-width: 700px) 50vw, 25vw" />
                 ))}
               </div>
             </Reveal>

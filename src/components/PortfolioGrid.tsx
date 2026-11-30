@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { useRef } from 'react';
 import { motion } from 'framer-motion';
 import { useReveal } from './Reveal';
@@ -33,8 +34,7 @@ function Card({ p, i }: { p: Project; i: number }) {
   const { ref, controls } = useReveal<HTMLAnchorElement>(24, Math.min(i, 6) * 0.06, 0.5);
   return (
     <motion.a ref={ref} href={projectPath(p.slug)} className="proj-card" aria-label={`${p.name} 完工案例`} initial={false} animate={controls}>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={p.cover_url} loading="lazy" alt={p.name} width={800} height={600} />
+      <Image src={p.cover_url} alt={p.name} width={800} height={600} sizes="(max-width: 640px) 80vw, 340px" />
       <div className="proj-overlay">
         <span className="proj-type">{p.category}</span>
         <span className="proj-name">{p.name}</span>

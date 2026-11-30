@@ -1781,7 +1781,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-v
 .pf-label-hint { margin-left: auto; font-size: 0.78rem; color: var(--gray); white-space: nowrap; }
 .pf-more { margin-top: 72px; }
 .pf-feature-bottom { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
-.pf-feature-bottom img { width: 100%; aspect-ratio: 3/4; object-fit: cover; display: block; }
+.pf-feature-bottom img { width: 100%; height: auto; aspect-ratio: 3/4; object-fit: cover; display: block; }
 .pf-spec { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--border); margin-top: 32px; }
 .pf-spec-cell { background: var(--near-black); padding: 24px 28px; }
 .pf-spec-label { font-family: var(--font-barlow), 'Barlow Condensed', sans-serif; font-size: 0.7rem; color: var(--yellow); letter-spacing: 0.25em; margin-bottom: 8px; font-weight: 600; }
