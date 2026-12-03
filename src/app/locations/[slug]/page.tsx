@@ -28,6 +28,28 @@ function seededShuffle<T>(arr: T[], seed: string): T[] {
   return out;
 }
 
+/** 作品地點「新北 · 板橋」→ 縣市「新北」、區「板橋」；「—」或空值回 null */
+function parseLoc(loc: string | null): { county: string; district: string } | null {
+  const m = (loc ?? '').match(/^(\S+?)\s*·\s*(\S+)$/);
+  return m ? { county: m[1], district: m[2] } : null;
+}
+
+const COUNTY = /^(.{2})[市縣]$/;
+
+/** 在地案例優先：同服務區 → 同縣市 → 其餘補滿，每層各自用店 slug 打散，固定取 6 組 */
+function pickLocalCases<T extends { location: string | null }>(all: T[], store: { slug: string; region: string; served: string[] }, n = 6): T[] {
+  const counties = new Set([store.region, ...store.served].map((x) => x.match(COUNTY)?.[1]).filter((x): x is string => !!x));
+  const districts = new Set(store.served.map((x) => x.replace(/[區市鎮鄉]$/, '')));
+  const tier = (p: T) => {
+    const l = parseLoc(p.location);
+    if (!l || !counties.has(l.county)) return 2;
+    return districts.has(l.district) ? 0 : 1;
+  };
+  const groups: T[][] = [[], [], []];
+  for (const p of all) groups[tier(p)].push(p);
+  return groups.flatMap((g) => seededShuffle(g, store.slug)).slice(0, n);
+}
+
 type Params = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
@@ -55,9 +77,9 @@ export default async function StorePage({ params }: Params) {
   const s = getStore(slug);
   if (!s) notFound();
 
-  // 完工案例不綁分店（有些區域案例少會空），改用店 slug 當種子打散，每店固定拿 6 組、各店組合不同
+  // 完工案例在地優先（同服務區 → 同縣市 → 其餘補滿），新店案例少也不會空（2026-12-03）
   const all = await getProjects();
-  const cases = seededShuffle(all, s.slug).slice(0, 6);
+  const cases = pickLocalCases(all, s);
   const others = STORES.filter((x) => x.slug !== s.slug);
 
   const locality = s.street.match(/^([^區市鎮鄉路街段巷弄號\d\s]{1,4}[區市鎮鄉])/)?.[1];
