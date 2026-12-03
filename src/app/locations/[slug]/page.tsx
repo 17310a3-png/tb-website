@@ -60,7 +60,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
   const s = getStore(slug);
   if (!s) return { title: '找不到這間門市' };
-  const title = `${s.district}室內裝修・舊屋翻新・新成屋裝修｜統包先生${s.short}`;
+  const title = `${s.titleArea}統包・室內裝修・舊屋翻新｜統包先生${s.short}`;
   const description = `統包先生${s.name}，服務${s.area}。承接${s.district}住宅全室裝修：舊屋翻新、新成屋裝修、預售屋客變與商業空間，水電、木作、泥作、衛浴、廚具一次整合。地址：${s.addr}，歡迎預約到店諮詢。`;
   return {
     // 標題裡已有「統包先生X店」，不再套 layout 的「｜統包先生 MR.TURNKEY」後綴，避免 SERP 截斷
@@ -133,7 +133,7 @@ export default async function StorePage({ params }: Params) {
             </div>
           </Reveal>
           <Reveal className="eyebrow"><span className="eyebrow-text">{s.region}門市</span></Reveal>
-          <Reveal><h1 className="pp-title">{s.district}室內裝修<br />統包先生{s.short}</h1></Reveal>
+          <Reveal><h1 className="pp-title">{s.titleArea}統包・室內裝修<br />統包先生{s.short}</h1></Reveal>
           <Reveal>
             <p className="pp-meta">
               <span>{s.addr}</span>

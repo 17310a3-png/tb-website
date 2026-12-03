@@ -19,7 +19,7 @@
 - [門市總覽](https://www.mrturnkey.com.tw/#locations): 查詢門市與服務區域。
 - [新北五股店](https://www.mrturnkey.com.tw/locations/wugu): 新北市五股區新五路二段 341 號；服務五股、蘆洲、泰山、林口、八里
 - [新北板橋店](https://www.mrturnkey.com.tw/locations/banqiao): 新北市板橋區四川路一段 268 號；服務板橋、中和、永和、土城、樹林
-- [台北東門店](https://www.mrturnkey.com.tw/locations/dongmen): 台北市中正區信義路二段 129 號 2 樓；服務大安、中正、信義、中山、松山、南港、內湖
+- [台北東門店](https://www.mrturnkey.com.tw/locations/dongmen): 台北市中正區信義路二段 129 號 2 樓；服務大安、中正、信義、中山、松山、南港、內湖、新北汐止
 - [台北北投店](https://www.mrturnkey.com.tw/locations/beitou): 台北市北投區三合街二段 447 號（2026 年 12 月開幕）；服務北投、士林、天母、石牌、大同
 - [桃園慈文店](https://www.mrturnkey.com.tw/locations/ciwen): 桃園市桃園區慈文路 470 號；服務桃園區、八德、蘆竹、大園、中壢、平鎮
 - [桃園龜山店](https://www.mrturnkey.com.tw/locations/guishan): 桃園市龜山區文化七路 182 巷 26 弄 1 號；服務龜山、林口、A7 重劃區、迴龍
