@@ -58,6 +58,7 @@
 | `src/components/GoogleAds.tsx` / `ConversionLink.tsx` / `src/lib/gtag.ts` | Google Ads 全域代碼（`AW-18429852534`）+ 轉換回報：點 SurveyCake 表單鈕 / LINE CTA 時打 `send_to` 轉換標籤（2026-09-10 行銷公司投關鍵字用，可用 env `NEXT_PUBLIC_GADS_ID` / `NEXT_PUBLIC_GADS_CONVERSION_LABEL` 覆寫） |
 | `src/components/GoogleTagManager.tsx` | **GTM 容器 `GTM-TFBT9HW7`**（2026-11-12 行銷顧問 c2me 提供，GA4 在 GTM 後台設，不改網站）。Ads 轉換仍由 GoogleAds.tsx 直接發，GTM 若也設 Ads 轉換會重複計算 |
 | `src/components/MetaPixel.tsx` | **Meta 像素 `4678064539117234`**（2026-11-16 顧問 Sony 提供，資料集已連結企業管理平台 mr.turnkey）。PageView 全站；點預約／LINE 時 `reportConversion()` 同時送 `fbq('track','Lead')`。轉換 API（伺服器端）待顧問給 token，建議從 n8n 收 SurveyCake 填單時回傳 |
+| `src/lib/attribution.ts` + `AttributionCapture.tsx` | **進站來源追蹤（公司內部用，2026-12-03）**：進頁判斷 7 類管道（Google 廣告／Meta 廣告／其他付費／社群未標記／自然搜尋／轉介／直接），30 天最後一次非直接來源存 localStorage；點 SurveyCake 預約時由 `ConversionLink` 加上 `ssn53`～`ssn56`（進站管道／來源明細／廣告活動／進站頁面）。**用題目編號不是別名**（`aka_*` 實測沒生效）；編號屬母問卷，**不可刪掉這 4 題重建**。**不送任何廣告事件、不改原轉換**（多家行銷廠商共用追蹤碼，見 `docs/DISCUSS_廣告歸因_2026-12-03.md`）。關閉：Coolify env `NEXT_PUBLIC_ATTRIBUTION=off` 後重新部署 |
 | `next.config.mjs` | standalone 輸出 + Supabase 圖片 host 白名單；**作品集圖一律用 `next/image`**（2026-11-30：`<img>` 直連 Supabase 吃掉免費 cached egress 8.3GB/5GB），伺服器縮圖 AVIF/WebP、快取 30 天；新增 Supabase 圖片時不要用 `<img>` |
 | `Dockerfile` | Coolify 部署 |
 

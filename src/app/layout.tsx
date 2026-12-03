@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { Noto_Sans_TC, Bebas_Neue, Barlow_Condensed } from 'next/font/google';
 import MotionProvider from '@/components/MotionProvider';
+import AttributionCapture from '@/components/AttributionCapture';
 import GoogleAds from '@/components/GoogleAds';
 import MetaPixel from '@/components/MetaPixel';
 import GoogleTagManager, { GoogleTagManagerNoScript } from '@/components/GoogleTagManager';
@@ -108,6 +109,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <GoogleTagManagerNoScript />
         <a href="#main" className="skip-link">跳到主要內容</a>
         <MotionProvider>{children}</MotionProvider>
+        <AttributionCapture />
         <GoogleTagManager />
         <GoogleAds />
         <MetaPixel />
