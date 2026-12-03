@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
-import { Noto_Sans_TC, Bebas_Neue, Barlow_Condensed } from 'next/font/google';
+import { Noto_Sans_TC } from 'next/font/google';
+import localFont from 'next/font/local';
 import MotionProvider from '@/components/MotionProvider';
 import AttributionCapture from '@/components/AttributionCapture';
 import GoogleAds from '@/components/GoogleAds';
@@ -15,16 +16,21 @@ const notoSansTC = Noto_Sans_TC({
   variable: '--font-noto-tc',
 });
 
-const bebasNeue = Bebas_Neue({
+const bebasNeue = localFont({
+  src: '../fonts/BebasNeue-Regular.woff2',
   weight: '400',
-  subsets: ['latin'],
+  style: 'normal',
   display: 'swap',
   variable: '--font-bebas',
 });
 
-const barlowCondensed = Barlow_Condensed({
-  weight: ['400', '600', '700', '800'],
-  subsets: ['latin'],
+const barlowCondensed = localFont({
+  src: [
+    { path: '../fonts/BarlowCondensed-400.woff2', weight: '400', style: 'normal' },
+    { path: '../fonts/BarlowCondensed-600.woff2', weight: '600', style: 'normal' },
+    { path: '../fonts/BarlowCondensed-700.woff2', weight: '700', style: 'normal' },
+    { path: '../fonts/BarlowCondensed-800.woff2', weight: '800', style: 'normal' },
+  ],
   display: 'swap',
   variable: '--font-barlow',
 });

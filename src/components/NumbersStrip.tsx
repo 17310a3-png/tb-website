@@ -1,5 +1,7 @@
+import { STORES } from '@/lib/stores';
+
 const STATS = [
-  ['9', '服務門市據點'],
+  [String(STORES.length), '服務門市據點'],
   ['3', '核心服務領域'],
   ['8', '完整服務流程'],
   ['100%', '住宅裝修專注'],

@@ -2,13 +2,14 @@ import Image from 'next/image';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getProject, getProjects, hasLocation, projectPath } from '@/lib/projects';
+import { nextImageUrl } from '@/lib/image';
 import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
 import FloatCta from '@/components/FloatCta';
 import Reveal from '@/components/Reveal';
 
-// 作品內頁：與首頁同樣 ISR 60 秒；Supabase 新增案子後最多 60 秒自動出現，新 slug 也會即時產生
-export const revalidate = 60;
+// 作品內頁：與首頁同樣 ISR 1 小時；Supabase 新增案子後最多 1 小時自動出現，新 slug 也會即時產生
+export const revalidate = 3600;
 export const dynamicParams = true;
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.mrturnkey.com.tw';
@@ -27,6 +28,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 
   const title = `${p.name}｜${p.category}完工案例`;
   const description = (p.description ?? `${p.name} ${p.category}完工實景。${p.style ?? ''}`).slice(0, 150);
+  const ogImage = nextImageUrl(p.cover_url);
 
   return {
     title,
@@ -39,9 +41,9 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
       title: `${title}｜統包先生 MR.TURNKEY`,
       description,
       url: projectPath(p.slug),
-      images: [{ url: p.cover_url, width: 1600, height: 1200 }],
+      images: [{ url: ogImage, width: 1200, height: 900 }],
     },
-    twitter: { card: 'summary_large_image', title, description, images: [p.cover_url] },
+    twitter: { card: 'summary_large_image', title, description, images: [ogImage] },
   };
 }
 
@@ -73,7 +75,7 @@ export default async function ProjectPage({ params }: Params) {
         name: `${p.name} 完工案例`,
         description: p.description ?? undefined,
         url: `${SITE}${projectPath(p.slug)}`,
-        image: gallery,
+        image: gallery.map((src) => nextImageUrl(src)),
         author: { '@type': 'Organization', name: '統包先生 MR.TURNKEY', url: SITE },
         ...(hasLocation(p) ? { contentLocation: { '@type': 'Place', name: p.location } } : {}),
       },

@@ -9,8 +9,8 @@ import FloatCta from '@/components/FloatCta';
 import Reveal from '@/components/Reveal';
 import ConversionLink from '@/components/ConversionLink';
 
-// 分店頁：靜態資料在 stores.ts，案例從 Supabase 讀，與作品頁同樣 ISR 60 秒
-export const revalidate = 60;
+// 分店頁：靜態資料在 stores.ts，案例從 Supabase 讀，與作品頁同樣 ISR 1 小時
+export const revalidate = 3600;
 export const dynamicParams = false;
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.mrturnkey.com.tw';

@@ -24,8 +24,8 @@ const faqJsonLd = {
   })),
 };
 
-// ISR：每 60 秒重新生成，作品集在 Supabase 新增後最多 60 秒內自動上站，無需重部署
-export const revalidate = 60;
+// ISR：每小時重新生成，作品集在 Supabase 新增後最多 1 小時內自動上站，無需重部署
+export const revalidate = 3600;
 
 export default async function Home() {
   const projects = await getProjects();

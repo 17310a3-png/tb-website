@@ -24,7 +24,7 @@
 
 | 物件 | 用途 |
 |---|---|
-| `website.projects` | 作品集案場（ISR 每 60s 重新產生一次，改資料免重部署） |
+| `website.projects` | 作品集案場（ISR 每 1 小時重新產生一次，改資料免重部署） |
 | `website.inquiries` | 官網詢問表單來信 |
 | Storage bucket `website` | 作品集照片（`next.config.mjs` remotePatterns 已放行 supabase host） |
 
@@ -33,7 +33,9 @@
 改作品集**不需要動 code、不需要重部署**：
 1. 進 Supabase → Table Editor → schema `website` → `projects` 新增/編輯一列
 2. 照片上傳到 Storage bucket `website`，把公開 URL 填回該列
-3. 最多 60 秒後官網自動更新（ISR revalidate）
+3. 最多 1 小時後官網自動更新（ISR revalidate）
+
+圖片規則：Supabase 圖一律走 next/image，含 OG／JSON-LD；quality 只能 75
 
 ## 對外公開，不接 SSO
 
@@ -69,7 +71,7 @@
 | `NEXT_PUBLIC_SUPABASE_URL` | Supabase 專案 URL |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | publishable key（前端讀作品集用） |
 | `SUPABASE_SERVICE_KEY` | service key（後端寫 inquiries，`sb_secret_*` 新格式） |
-| `NEXT_PUBLIC_SITE_URL` | 正式網域（SEO / canonical 用），已設 `https://mrturnkey.com.tw` |
+| `NEXT_PUBLIC_SITE_URL` | 正式網域（SEO / canonical 用），已設 `https://www.mrturnkey.com.tw` |
 | `NEXT_PUBLIC_GOOGLE_MAPS_KEY` | 首頁門市據點的 Google 地圖（Maps JavaScript API，深色主題 + 黃色圖釘）。瀏覽器金鑰，GCP 專案 `sage-ripple-483908-m4`，referrer 限 www.mrturnkey.com.tw / mrturnkey.com.tw / localhost:3000（2026-12-03 已移除失效的 tb-website.zeabur.app），API 只開 Maps JavaScript（maps-backend）。留空會退回 iframe 內嵌地圖。 |
 | `NEXT_PUBLIC_LINE_URL` | 🚫 **刻意留空、不要填**：官網一律導向 `#contact` 的 SurveyCake 預約表單（`surveycake.com/s/Ad81e`）。客戶填單後才由表單流程加入官方 LINE。若填了 lin.ee 直接加好友連結，會讓客人繞過表單 → 跳過 n8n 區域分流 + tb-cases 收單，客源資料與路由都會遺失。`FloatCta` 與 `Contact` 的 LINE 按鈕在此值為空時自動隱藏（正確行為）。 |
 
