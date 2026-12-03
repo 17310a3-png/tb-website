@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Reveal from './Reveal';
 import { STORES } from '@/lib/stores';
 
@@ -15,10 +16,22 @@ export default function About() {
   return (
     <section id="about">
       <Reveal className="about-photos" y={0}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/assets/about/main.jpg" loading="lazy" width={1500} height={1001} alt="統包先生施工團隊形象合照" className="about-photo-main" />
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/assets/about/sub.jpg" loading="lazy" width={1000} height={667} alt="統包先生住宅裝修作品" className="about-photo-sub" />
+        <Image
+          src="/assets/about/main.jpg"
+          width={1500}
+          height={1001}
+          sizes="(max-width: 1100px) 100vw, 50vw"
+          alt="統包先生施工團隊形象合照"
+          className="about-photo-main"
+        />
+        <Image
+          src="/assets/about/sub.jpg"
+          width={1000}
+          height={667}
+          sizes="(max-width: 1100px) 50vw, 25vw"
+          alt="統包先生住宅裝修作品"
+          className="about-photo-sub"
+        />
         <div className="about-photo-caption">
           統包先生<br />核心團隊
         </div>
