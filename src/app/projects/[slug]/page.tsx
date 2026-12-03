@@ -25,8 +25,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const p = await getProject(slug);
   if (!p) return { title: '找不到這個案例' };
 
-  const where = hasLocation(p) ? `${p.location} ` : '';
-  const title = `${p.name}｜${where}${p.category}完工案例`;
+  const title = `${p.name}｜${p.category}完工案例`;
   const description = (p.description ?? `${p.name} ${p.category}完工實景。${p.style ?? ''}`).slice(0, 150);
 
   return {

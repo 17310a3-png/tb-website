@@ -1,9 +1,17 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   output: 'standalone',
-  // 光復店 2026-11 撤點：舊分店頁永久轉到竹北店（保留搜尋排名與外部連結）
+  // 裸網域永久轉到 www；光復店 2026-11 撤點：舊分店頁永久轉到竹北店（保留搜尋排名與外部連結）
   async redirects() {
-    return [{ source: '/locations/guangfu', destination: '/locations/zhubei', permanent: true }];
+    return [
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'mrturnkey.com.tw' }],
+        destination: 'https://www.mrturnkey.com.tw/:path*',
+        permanent: true,
+      },
+      { source: '/locations/guangfu', destination: '/locations/zhubei', permanent: true },
+    ];
   },
   images: {
     // 作品集圖由本站伺服器縮圖＋快取 30 天，不讓訪客直連 Supabase（2026-11 cached egress 超量）

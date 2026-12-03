@@ -87,6 +87,14 @@ const jsonLd = {
 
 };
 
+const websiteJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: '統包先生 MR.TURNKEY',
+  url: SITE,
+  inLanguage: 'zh-TW',
+};
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="zh-TW" className={`${notoSansTC.variable} ${bebasNeue.variable} ${barlowCondensed.variable}`}>
@@ -98,6 +106,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <GoogleAds />
         <MetaPixel />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }} />
       </body>
     </html>
   );

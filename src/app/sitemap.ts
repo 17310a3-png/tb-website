@@ -22,7 +22,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     ...STORES.map((s) => ({
       url: `${SITE}${storePath(s.slug)}`,
-      lastModified: new Date('2026-10-02'),
+      lastModified: new Date(),
       changeFrequency: 'monthly' as const,
       priority: 0.8,
     })),

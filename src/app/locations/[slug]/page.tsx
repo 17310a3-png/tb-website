@@ -60,6 +60,8 @@ export default async function StorePage({ params }: Params) {
   const cases = seededShuffle(all, s.slug).slice(0, 6);
   const others = STORES.filter((x) => x.slug !== s.slug);
 
+  const locality = s.street.match(/^([^區市鎮鄉路街段巷弄號\d\s]{1,4}[區市鎮鄉])/)?.[1];
+
   const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -77,7 +79,14 @@ export default async function StorePage({ params }: Params) {
         url: `${SITE}${storePath(s.slug)}`,
         image: `${SITE}/assets/og-image.jpg`,
         logo: `${SITE}/assets/logo/mark-white.png`,
-        address: { '@type': 'PostalAddress', addressCountry: 'TW', addressRegion: s.region, streetAddress: s.street },
+        address: {
+          '@type': 'PostalAddress',
+          addressCountry: 'TW',
+          addressRegion: s.region,
+          ...(locality ? { addressLocality: locality } : {}),
+          streetAddress: s.street,
+        },
+        geo: { '@type': 'GeoCoordinates', latitude: s.lat, longitude: s.lng },
         areaServed: s.served.map((n) => ({ '@type': 'AdministrativeArea', name: n })),
         hasMap: mapUrl(s.addr),
         priceRange: '$$',
