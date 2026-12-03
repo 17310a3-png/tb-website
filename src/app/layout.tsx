@@ -79,6 +79,12 @@ const jsonLd = {
   description: '住宅裝修整合服務品牌，整合設計、工程發包、施工管理與售後服務。',
   url: SITE,
   logo: `${SITE}/assets/logo/mark-white.png`,
+  // 官方社群（2026-12-03 用戶提供；FB 網址去掉 ?locale 參數）
+  sameAs: [
+    'https://www.facebook.com/p/%E7%B5%B1%E5%8C%85%E5%85%88%E7%94%9F-100071518193413/',
+    'https://www.instagram.com/mr.turnkey/',
+    'https://www.youtube.com/@%E7%B5%B1%E5%8C%85%E5%85%88%E7%94%9F',
+  ],
   image: `${SITE}/assets/og-image.jpg`,
   priceRange: '$$',
   areaServed: ['台北市', '新北市', '桃園市', '新竹市', '新竹縣', '台中市', '台南市'],
