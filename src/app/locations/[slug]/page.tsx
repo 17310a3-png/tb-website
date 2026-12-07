@@ -147,6 +147,12 @@ export default async function StorePage({ params }: Params) {
             <h2 className="pp-h2">{s.short}在做什麼</h2>
             <p>{s.intro[0]}</p>
             <p style={{ marginTop: 16 }}>{s.intro[1]}</p>
+            {s.topics?.map((t) => (
+              <div key={t.h} style={{ marginTop: 32 }}>
+                <h2 className="pp-h2">{t.h}</h2>
+                <p>{t.body}</p>
+              </div>
+            ))}
           </Reveal>
 
           <Reveal className="pp-spec">
