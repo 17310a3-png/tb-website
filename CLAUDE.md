@@ -40,7 +40,7 @@
 ## 對外公開，不接 SSO
 
 - **沒有登入**：純對外官網，不接 tb-portal SSO、不在 `hr.portal_subsystems`
-- 唯一「寫入」是訪客送詢問表單 → `POST /api/contact` → `website.inquiries`
+- 沒有任何寫入端點（`/api/contact` 2026-12-03 已刪，預約一律走 SurveyCake）
 
 ## 主要檔案
 
@@ -49,7 +49,7 @@
 | `src/app/page.tsx` | 單頁式 landing（組裝下方各 section 元件） |
 | `src/app/layout.tsx` | 全站 layout + SEO meta / JSON-LD / canonical |
 | `src/app/sitemap.ts` / `robots.ts` | SEO（sitemap 已提交 Google Search Console） |
-| `src/app/api/contact/route.ts` | 詢問表單 endpoint → 寫 `website.inquiries` |
+| `src/app/reviews/page.tsx` + `src/lib/reviews.ts` + `src/data/reviews.json` | **客戶評價頁**（2026-12-08 上線）：Google 商家評論合併總評分＋4～5 星精選。資料是靜態 JSON，**更新要在母資料夾跑 `node 工具-google商家管理/export-website-reviews.mjs` 再 commit 官網**（GBP token 可改商家資料，刻意不放雲端，伺服器不呼叫 API） |
 | `src/lib/projects.ts` | 從 Supabase 讀 `website.projects`（作品集資料源） |
 | `src/components/Hero / About / Services / Process` | landing 各段落（About 已併入原 Why 的「我們怎麼做事」5 點，2026-10-03） |
 | `src/components/Portfolio / PortfolioGrid` | 作品集（橫向捲動 + lightbox） |

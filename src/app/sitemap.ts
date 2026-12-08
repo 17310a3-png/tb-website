@@ -2,6 +2,7 @@ import type { MetadataRoute } from 'next';
 import { getProjects, projectPath } from '@/lib/projects';
 import { STORES, storePath } from '@/lib/stores';
 import { getArticles, articlePath } from '@/lib/articles';
+import reviews from '@/data/reviews.json';
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.mrturnkey.com.tw';
 const FALLBACK_DATE = new Date('2026-12-03');
@@ -24,6 +25,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   return [
     { url: `${SITE}/articles`, lastModified: latestArticleDate, changeFrequency: 'weekly' as const, priority: 0.8 },
+    { url: `${SITE}/reviews`, lastModified: new Date(reviews.updated), changeFrequency: 'weekly' as const, priority: 0.6 },
     ...articles.map((a) => ({
       url: `${SITE}${articlePath(a.slug)}`,
       lastModified: a.date ? new Date(a.date) : FALLBACK_DATE,

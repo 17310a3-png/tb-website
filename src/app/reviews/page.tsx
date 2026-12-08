@@ -6,11 +6,10 @@ import Footer from '@/components/Footer';
 import FloatCta from '@/components/FloatCta';
 import Reveal from '@/components/Reveal';
 
-// Google 評論每天更新一次（Places API 條款不可長期存評論內容，只靠 ISR 快取）
-export const revalidate = 86400;
+// 評論是靜態 JSON（src/data/reviews.json），由本機腳本匯出後 commit 部署
 
 export async function generateMetadata(): Promise<Metadata> {
-  const data = await getGoogleReviews();
+  const data = getGoogleReviews();
   if (!data) return { title: '客戶評價', robots: { index: false } };
   const title = `統包先生評價｜Google 評論 ${data.rating.toFixed(1)} 星・${data.count} 則真實回饋`;
   const description = `統包先生 MR.TURNKEY 在 Google 地圖的真實客戶評價：綜合 ${data.rating.toFixed(1)} 星、共 ${data.count} 則評論。看看裝修過的客戶怎麼說報價、工期、施工品質與售後保固。`;
@@ -37,7 +36,7 @@ function Stars({ value, size = '1rem' }: { value: number; size?: string }) {
 }
 
 export default async function ReviewsPage() {
-  const data = await getGoogleReviews();
+  const data = getGoogleReviews();
   if (!data) notFound();
 
   return (
@@ -61,7 +60,7 @@ export default async function ReviewsPage() {
           <div className="rev-score-side">
             <Stars value={data.rating} size="1.6rem" />
             <div className="rev-score-count">共 {data.count.toLocaleString('zh-TW')} 則 Google 評論</div>
-            <div className="rev-score-src">資料來源：Google 地圖，每日自動更新</div>
+            <div className="rev-score-src">資料來源：Google 地圖，更新於 {data.updated}</div>
           </div>
           {data.mapsUrl && (
             <a className="rev-score-link" href={data.mapsUrl} target="_blank" rel="noopener noreferrer">
@@ -84,7 +83,7 @@ export default async function ReviewsPage() {
                   <article className="art-card rev-card">
                     <div className="rev-card-top">
                       <Stars value={r.rating} />
-                      <span className="rev-card-time">{r.relativeTime}</span>
+                      <span className="rev-card-time">{r.publishTime.slice(0, 7).replace('-', ' 年 ')} 月</span>
                     </div>
                     <p className="rev-card-text">{r.text}</p>
                     <div className="rev-card-author">
@@ -93,9 +92,7 @@ export default async function ReviewsPage() {
                         // eslint-disable-next-line @next/next/no-img-element
                         <img src={r.authorPhoto} alt="" width={28} height={28} loading="lazy" referrerPolicy="no-referrer" />
                       )}
-                      {r.authorUrl
-                        ? <a href={r.authorUrl} target="_blank" rel="noopener noreferrer nofollow">{r.author}</a>
-                        : <span>{r.author}</span>}
+                      <span>{r.author}</span>
                       <span className="rev-card-via">Google 地圖</span>
                     </div>
                   </article>

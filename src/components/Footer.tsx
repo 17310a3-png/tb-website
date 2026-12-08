@@ -3,6 +3,7 @@ const BRAND_LINKS: [string, string][] = [
   ['/#about', '關於統包先生'],
   ['/#process', '服務流程'],
   ['/#portfolio', '作品案例'],
+  ['/reviews', '客戶評價'],
   ['/#locations', '門市據點'],
   ['/articles', '裝修知識'],
   ['/#faq', '常見問題'],
@@ -48,7 +49,7 @@ export default function Footer() {
           </ul>
           <div style={{ marginTop: 20, padding: 14, background: 'var(--yellow-faint)', border: '1px solid rgba(249,185,27,0.15)' }}>
             <div style={{ fontFamily: "var(--font-barlow),'Barlow Condensed',sans-serif", fontSize: '0.68rem', color: 'var(--yellow)', letterSpacing: '0.25em', marginBottom: 6 }}>CONTACT</div>
-            <div style={{ fontSize: '0.8rem', color: 'var(--gray)' }}>官方 LINE 諮詢<br />預約到店服務</div>
+            <div style={{ fontSize: '0.8rem', color: 'var(--gray)' }}><a href="/#contact">線上預約諮詢</a><br />預約後安排到店或現場勘查</div>
           </div>
         </div>
       </div>
