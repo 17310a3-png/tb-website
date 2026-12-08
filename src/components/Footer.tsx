@@ -49,7 +49,7 @@ export default function Footer() {
           </ul>
           <div style={{ marginTop: 20, padding: 14, background: 'var(--yellow-faint)', border: '1px solid rgba(249,185,27,0.15)' }}>
             <div style={{ fontFamily: "var(--font-barlow),'Barlow Condensed',sans-serif", fontSize: '0.68rem', color: 'var(--yellow)', letterSpacing: '0.25em', marginBottom: 6 }}>CONTACT</div>
-            <div style={{ fontSize: '0.8rem', color: 'var(--gray)' }}><a href="/#contact">線上預約諮詢</a><br />預約後安排到店或現場勘查</div>
+            <div style={{ fontSize: '0.8rem', color: 'var(--gray)' }}><a href="/#contact">線上預約諮詢</a><br />總部電話 <a href="tel:+886222852225">02-2285-2225</a></div>
           </div>
         </div>
       </div>
